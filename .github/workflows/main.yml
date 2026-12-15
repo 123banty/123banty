@@ -1,31 +1,25 @@
 
-
 name: NAIKBLOG AI STUDIO Build
-
 on:
   push:
-    branches:
-      - main
+    branches: [main]
   workflow_dispatch:
-
 jobs:
   build:
+    name: Build NAIKBLOG AI STUDIO
     runs-on: ubuntu-latest
-
     steps:
-      - name: Checkout repository
+      - name: Step 1 - Checkout Repository
         uses: actions/checkout@v4
-
-      - name: Set up Node.js
+      - name: Step 2 - Setup Node.js
         uses: actions/setup-node@v4
         with:
           node-version: '20'
           cache: npm
-
-      - name: Install dependencies
+      - name: Step 3 - Install Dependencies
         run: npm install
-
-      - name: Build application
+      - name: Step 4 - Build Application
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
         run: npm run build --if-present
+        , 
