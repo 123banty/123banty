@@ -1,9 +1,10 @@
-
 name: NAIKBLOG AI STUDIO Build
+
 on:
   push:
     branches: [main]
   workflow_dispatch:
+
 jobs:
   build:
     name: Build NAIKBLOG AI STUDIO
@@ -15,9 +16,7 @@ jobs:
         uses: actions/setup-node@v4
         with:
           node-version: '20'
-      - name: Step 3 - Install Dependencies
-        run: npm install
-      - name: Step 4 - Build Application
+      - name: Step 3 - Run AI Script
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
-        run: npm run build --if-present
+        run: node your-script.js
