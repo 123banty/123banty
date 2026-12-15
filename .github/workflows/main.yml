@@ -1,20 +1,21 @@
-        name: AI Auto Hub Workflow
 
-          on:
-        push: workflow_dispatch:
+- name: Checkout repository
+  uses: actions/checkout@v4
 
- permissions:  
-    contents: read 
-        jobs: run-automation:
-     runs-on: ubuntu-latest
-       steps:
-      - name: Checkout repository
-        uses: actions/checkout@v4
-     - name: Set up Node.js
-        uses: actions/setup-node@v4
-        with:
-node-version: '20'
+- name: Set up Node.js 18
+  uses: actions/setup-node@v4
+  with:
+node-version: '18'
+cache: 'npm'
 
-      - name: Run AI Automation
-         env: GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
-         run: node your-script.js
+- name: Install dependencies
+  run: npm install
+
+- name: Run build or test
+  run: npm run build --if-present
+
+- name: Run application with Gemini API Key
+  env:
+GEMINI_API_KEY: \${{ secrets.GEMINI_API_KEY }}
+  run: |
+    echo "Gemini API Key is securel
